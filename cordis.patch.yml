@@ -7,4 +7,4 @@
 # The browser half (exports "./client") renders the "Token 用量" settings section.
 - insert:
     - id: token-meter-local
-      name: 'token-meter-local'
+      name: '@eater-altria/token-meter-local'

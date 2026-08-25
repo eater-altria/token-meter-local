@@ -1,4 +1,4 @@
-# token-meter-local
+# @eater-altria/token-meter-local
 
 DSH（DeepSeek Harness）Token 用量统计插件。
 
@@ -9,7 +9,7 @@ DSH（DeepSeek Harness）Token 用量统计插件。
 - **设置页「Token 用量」tab**：
   - 时间区间切换：今日 / 近 7 天 / 近 30 天 / 全部；
   - 指标卡：总消耗、输入（读取）、输出（写入，含推理）、缓存命中（含命中率）、缓存写入、调用次数；
-  - GitHub 贡献度风格热力图：近 53 周每日消耗，消耗越多瓷砖越蓝；
+  - GitHub 贡献度风格热力图：近 53 周每日消耗，消耗越多瓷砖越蓝（绝对阈值阶梯：100 万 / 1000 万 / 1 亿）；
   - 会话消耗排行（含已归档 / 已删除会话），每 5 秒自动刷新；
   - 一键清空全部统计（二次确认）。
 
@@ -26,9 +26,25 @@ token-meter-local/
 
 ## 安装
 
+通过 npm 安装到你的 DSH profile（以 `web` 为例）：
+
+```sh
+dsh plugin --profile web add @eater-altria/token-meter-local
+# 重启 profile 后生效（客户端 bundle 随 web 构建产出）
+```
+
+卸载：
+
+```sh
+dsh plugin --profile web remove @eater-altria/token-meter-local
+```
+
+统计数据保留在 `token_meter_local` 存储域中，卸载重装后仍在。
+
+也可以直接从本地目录安装（开发调试）：
+
 ```sh
 dsh plugin --profile web add /path/to/token-meter-local
-# 重启 profile 后生效（客户端 bundle 随 web 构建产出）
 ```
 
 ## API（loopback-only）
