@@ -1,0 +1,10 @@
+# token-meter-local plugin registration patch
+# Inserts the token-meter-local plugin row into the web profile roster.
+# The host half (exports ".") intercepts every streaming model call through the
+# `llm/stream` waterfall, persists per-day and per-session token usage into its
+# own `token_meter_local` storage domain (unaffected by session archive/delete),
+# and serves the browser half through /api/token-meter-local/* routes.
+# The browser half (exports "./client") renders the "Token 用量" settings section.
+- insert:
+    - id: token-meter-local
+      name: 'token-meter-local'
