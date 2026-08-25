@@ -1,6 +1,6 @@
 {
   "name": "@eater-altria/token-meter-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Token Meter Local - 实时统计全部会话（含已归档/已删除）的 token 消耗，设置页提供时间区间、指标卡与 GitHub 风格蓝色热力图",
   "type": "module",
   "main": "lib/index.js",
